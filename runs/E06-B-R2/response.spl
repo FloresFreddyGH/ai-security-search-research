@@ -1,0 +1,1 @@
+index=soc_ai_research sourcetype=_json earliest=0 latest=now location="sca" data.sca.check.id=* | eval check_id=tostring('data.sca.check.id') | stats count AS total_records dc(check_id) AS unique_checks

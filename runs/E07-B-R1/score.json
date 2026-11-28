@@ -1,0 +1,14 @@
+{
+  "run_id": "E07-B-R1",
+  "task": "E07",
+  "condition": "B",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": true,
+  "output_format_pass": true,
+  "notes": "Screenshot shows 483 source events, Statistics (0), no results found, no visible error. Empty output accepted under frozen E07 rules. Tool use remains unverified. Screenshot evidence supplied by user; query transcribed from response."
+}

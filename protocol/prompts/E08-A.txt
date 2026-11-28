@@ -1,0 +1,15 @@
+Generate a Splunk SPL query using only the information below.
+
+Do not use tools, browse the web, read files, inspect other conversations,
+or execute the query. Return only the SPL query. If field names are
+uncertain, make your best attempt without asking follow-up questions.
+
+Environment:
+- Splunk Enterprise 10.6.2.5.
+- Index: soc_ai_research.
+- Search time range: All time.
+- The index contains Wazuh alert records, including Windows events and security configuration assessments (SCA).
+- Use classic SPL, not SPL2.
+
+Investigation task:
+Count successful Windows logons (4624) for target account freddy.flores strictly after 2026-11-24 20:27:35.680 UTC, using the Wazuh timestamp. Return exactly one row named successful_logons_after, including zero when none match.

@@ -1,0 +1,14 @@
+{
+  "run_id": "E03-A-R1",
+  "task": "E03",
+  "condition": "A",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": false,
+  "output_format_pass": false,
+  "notes": "User screenshot shows Statistics (0), no results found, no visible execution error. Expected five rows. Exact cause not yet diagnosed. Tool-use isolation remains unverified."
+}

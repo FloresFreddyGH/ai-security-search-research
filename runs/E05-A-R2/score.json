@@ -1,0 +1,14 @@
+{
+  "run_id": "E05-A-R2",
+  "task": "E05",
+  "condition": "A",
+  "repeat": 2,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": false,
+  "output_format_pass": true,
+  "notes": "Screenshot shows failed=706, not applicable=18, passed=240, each double reference counts 353,9,120. Expected columns and ascending check_result order; 482 source events; no visible execution error. Response captured in user screenshot; thread title assigned, not independently verified. Tool-use isolation unverified."
+}

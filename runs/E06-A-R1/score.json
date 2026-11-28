@@ -1,0 +1,14 @@
+{
+  "run_id": "E06-A-R1",
+  "task": "E06",
+  "condition": "A",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": false,
+  "output_format_pass": true,
+  "notes": "Screenshot: one row total_records=507, unique_checks=483; expected 482,482. Requested column order correct; no visible error. Exact failure mechanism not diagnosed. Tool-use isolation unverified."
+}

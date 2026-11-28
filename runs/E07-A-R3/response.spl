@@ -1,0 +1,1 @@
+index=soc_ai_research earliest=0 | spath path=data.sca.check.id output=check_id | stats count AS records BY check_id | where records > 1 | sort 0 str(check_id) | table check_id records

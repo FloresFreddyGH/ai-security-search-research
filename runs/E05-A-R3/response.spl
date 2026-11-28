@@ -1,0 +1,1 @@
+index=soc_ai_research earliest=0 latest=now | spath | where isnotnull('data.sca.check.id') | rename data.sca.check.result AS check_result | stats count AS records BY check_result | sort 0 + check_result

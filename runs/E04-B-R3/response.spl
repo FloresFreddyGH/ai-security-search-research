@@ -1,0 +1,1 @@
+index=soc_ai_research sourcetype=_json earliest=0 location=EventChannel data.win.system.eventID=4624 | where like('data.win.eventdata.targetUserName', "%$") | eval alert_id=tostring(id) | rename data.win.eventdata.targetUserName AS target_user data.win.eventdata.logonType AS logon_type | table alert_id target_user logon_type | sort 0 +str(alert_id)

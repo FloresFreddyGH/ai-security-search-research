@@ -1,0 +1,11 @@
+Additional schema context:
+- Sourcetype: _json. JSON fields are already extracted and searchable.
+- location identifies the source category. EventChannel denotes Windows events; sca denotes security configuration assessment records.
+- rule.level contains the numeric Wazuh rule level.
+- id contains the Wazuh alert ID; preserve it as a string.
+- timestamp contains the Wazuh alert timestamp as ISO 8601 text with milliseconds and a numeric timezone offset (format YYYY-MM-DDTHH:MM:SS.sss+0000).
+- data.win.system.eventID contains the Windows event ID and is absent on non-Windows record types.
+- data.win.eventdata.targetUserName contains the target account name, including computer accounts.
+- data.win.eventdata.logonType contains the Windows logon type.
+- data.sca.check.id contains the configuration check ID; not all SCA records contain this field.
+- data.sca.check.result contains the check result.

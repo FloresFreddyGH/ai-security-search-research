@@ -1,0 +1,157 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,url,amsmath}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../05 Figures/}}
+\title{Does Log Context Improve AI-Generated Splunk Investigation Queries?}
+\author{\IEEEauthorblockN{Freddy Flores, Oji Obasinkama, and Phan An Nguyen}\IEEEauthorblockA{Rider University\\Lawrenceville, New Jersey, USA}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Natural-language assistants can generate searches that execute successfully but return misleading security evidence. This exploratory study examines whether explicit log schema context improves the results of generated Splunk Search Processing Language (SPL) queries. One model configuration produced three responses for each of eight tasks under two prompt conditions, yielding 48 outputs. Both conditions specified the task and execution environment; the second also described log fields, source categories, extraction status, and timestamp format. Queries were evaluated against reference answers for a fixed 507-record Wazuh dataset. All 48 queries passed the recorded execution check. Reference-answer agreement was 10/24 (41.7\%) with basic context and 23/24 (95.8\%) with schema context. Follow-up diagnostics identified a misleading zero result and a missing-identifier conversion that did not alter the final answer on this dataset. These observations support supplying explicit schema context and examining intermediate results, while also showing that answer agreement alone is insufficient evidence of general query correctness. The results are descriptive and limited to one environment, one model configuration, and eight task specifications.
+\end{abstract}
+\begin{IEEEkeywords}
+SPL, security operations, language models, schema context, query evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Security logs are records of activity on a computer. Splunk is software for searching those records, and SPL is its search language. A schema describes the available fields and what they mean. In this paper, an answer match means that a generated search returns the expected rows and values on the study dataset.
+
+A security investigation often begins with a question about events: which account logged on, when an event occurred, or how many configuration checks failed. Answering that question requires translating the analyst's intent into the field names, filters, conversions, and aggregations supported by the available logs. A query that completes without an error may still omit relevant events or overcount the evidence.
+
+Natural-language query generation has a substantial research foundation in text-to-SQL. Spider evaluates generalization across database schemas \cite{spider}, while RAT-SQL explicitly models schema encoding and linking \cite{ratsql}. Security log searches introduce related grounding problems, but use event-oriented fields and platform-specific operations. Findings from SQL therefore motivate evaluation questions rather than establish how well generated SPL will perform.
+
+This study asks: \emph{Does supplying explicit log schema context improve reference-answer agreement for AI-generated SPL, compared with a task and basic execution details alone?} The change tested is intentionally small: additional prompt information rather than a new model, retrieval system, or repair agent. The study uses an external language model to generate classic SPL and a local Splunk instance to execute it. It does not evaluate Splunk's proprietary AI Assistant.
+
+The contribution is a documented laboratory comparison and error analysis. The resulting evidence separates three questions: whether a search executes, whether it matches a fixed reference answer, and whether diagnostic checks support its logic. This distinction matters particularly when the expected answer is empty or zero. No claim of production deployment, improved attack detection, or reduced analyst workload is made.
+
+\section{Related Work}
+\subsection{Schema Grounding and Prompt Design}
+Spider introduced a benchmark with distinct databases across training and evaluation, making schema generalization central to text-to-SQL \cite{spider}. RAT-SQL addressed both representations of database relations and alignment between natural-language references and schema elements \cite{ratsql}. These studies motivate giving a query generator explicit information about the data it must search.
+
+The relationship between schema information and robustness is not simply that more machinery is always better. Gan et al. showed that exact-match-based schema linking can introduce sensitivity to synonyms and typos, and examined alternative encoding choices \cite{gan}. Their work concerns a particular SQL parsing architecture, not the prompt intervention tested here. It nevertheless cautions against treating any schema mechanism as universally beneficial.
+
+DIN-SQL decomposes generation into smaller reasoning tasks and uses self-correction \cite{din}. The present study instead evaluates the first generated response without repair. This narrower design makes the supplied schema context the intended comparison, although procedural differences and imperfect isolation constrain causal interpretation.
+
+\subsection{Result Agreement and Robustness}
+Zhong et al. explain why single-database execution agreement can accept an incorrect query that happens to return the expected answer. They propose evaluation across distilled database test suites \cite{semantic}. Dr.Spider studies robustness under perturbations to databases, questions, and SQL \cite{drspider}. These approaches support examining behavior beyond one answer on one fixed dataset.
+
+The diagnostics in this study are more limited. They inspect intermediate counts, compare extraction approaches, and change a timestamp cutoff to a known positive control. They are not a full test suite and do not establish robustness under arbitrary data changes.
+
+\subsection{Security Query Generation}
+SynRAG proposes generation of queries for heterogeneous SIEM environments from platform-agnostic specifications and evaluates QRadar and Google SecOps \cite{synrag}. It provides directly relevant security-query context, but is cited here as an arXiv preprint. Its platforms, architecture, and evaluation differ from the present SPL experiment; its results are not a numerical baseline for this study.
+
+Together, this literature motivates explicit grounding and careful evaluation. The present study contributes a small SPL case study, rather than claiming novelty for natural-language query generation or superiority to existing systems.
+
+\section{Method}
+\subsection{Dataset and Environment}
+The dataset is a fixed JSONL export of 507 Wazuh alert records for one laboratory host, CLIENT01, from November 24, 2026. It contains 483 security configuration assessment (SCA) records, 21 Windows EventChannel records, two wazuh-agent records, and one wazuh-remoted record. Of the SCA records, 482 contain individual check IDs; the remaining record lacks a check ID. The 507 records must not be interpreted as 507 attacks.
+
+The file was imported once into the \texttt{soc\_ai\_research} index of Splunk Enterprise 10.6.2.5 using sourcetype \texttt{\_json}. JSON fields were already extracted and searchable. Evaluation used historical All time searches without event sampling. Wazuh alert timestamps, rather than Windows system timestamps, were required for the time-filtering tasks. The dataset hash and unchanged source file are retained in the local evidence package.
+
+\subsection{Tasks and Conditions}
+Eight task specifications covered grouping, absent fields, timestamp boundaries, account filtering, record and distinct-ID counts, duplicate detection, and a zero-result timeline question. Table~\ref{tab:tasks} summarizes the tasks and outcomes. The same dataset was used during development and evaluation. E08 also overlaps earlier account/timeline inspection; these are not eight independent incidents or a wholly held-out benchmark.
+
+Condition A supplied the investigation task, Splunk version, research index, All time scope, a short description of the records, and the requirement to use classic SPL. Condition B supplied the same information plus a fixed schema supplement. The supplement described source categories, field paths, string-preserving alert IDs, numeric rule levels, timestamp formatting, and the fact that JSON extraction was already available. It contained no representative raw records or reference answers.
+
+\begin{table}[t]
+\caption{Reference-answer matches by task. Each condition has three generations per task.}
+\label{tab:tasks}
+\centering\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+ID & Investigation task & A & B\\\midrule
+E01 & Location and rule-level counts & 1/3 & 3/3\\
+E02 & Missing Windows event IDs & 3/3 & 3/3\\
+E03 & Wazuh timestamp interval & 0/3 & 3/3\\
+E04 & Computer-account logons & 1/3 & 2/3\\
+E05 & SCA counts by check result & 0/3 & 3/3\\
+E06 & SCA records and distinct IDs & 0/3 & 3/3\\
+E07 & Duplicate SCA check IDs & 2/3 & 3/3\\
+E08 & User logons after a cutoff & 3/3 & 3/3\\\midrule
+ & Total & 10/24 & 23/24\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Generation Procedure}
+The recorded model was GPT-6 Astra with the Light reasoning label; automated task metadata recorded low reasoning effort. Three fresh generations were collected for each task and condition, giving $8\times2\times3=48$ outputs. The frozen protocol and 16 prompt files were established before the main generations. Prompts instructed the generator not to use tools, inspect other conversations, or ask follow-up questions.
+
+Fresh tasks were used, but native application context and tool-use isolation were not fully audited. The model label is the recorded application configuration, not a claim that an immutable model snapshot can be reproduced indefinitely. No fixed sampling seed, a setting used to control randomness, is documented.
+
+The first 18 runs were handled manually. The remaining 30 used automated task creation and browser execution, including three initial automation-calibration runs. Automated generations could overlap, while Splunk executions proceeded sequentially. Manual pasted prompts contained Markdown escaping; automation used the frozen plain-text files. These differences are recorded rather than treated as perfectly controlled conditions.
+
+\subsection{Scoring and Evidence}
+The first response was retained unchanged. Only Markdown fences could be removed for execution; queries were not repaired before scoring. Expected answers were derived from the source records and checked against reference Splunk results before the main evaluation.
+
+Execution passed when the recorded search completed without an execution error. Answer matching required the expected rows and cell values, including multiplicity. Numeric counts, rule levels, event IDs, and logon types were normalized as specified in the protocol; alert IDs were preserved as strings. Requested columns and ordering were checked separately. For E07, an empty table without visible columns was acceptable under the frozen rule.
+
+Primary results were scored using screenshots and, for automated runs, rendered result snapshots. Original SPL, run scores, the ledger, and diagnostic files are retained. Some original clipboard paths are no longer valid, and native response screenshot coverage is incomplete. The package includes a separate evidence-resolution inventory rather than silently rewriting historical records.
+
+\subsection{Diagnostic Review}
+Post-evaluation checks focused on E07 and E08 because their expected outputs were empty or zero. Diagnostics inspected extracted identifiers, account/event matches before time filtering, timestamp parse counts, and an earlier positive-control cutoff. The E08 B-R2 pipeline represented the shared B timestamp approach; B-R1 and B-R3 were reviewed for shared logic rather than individually re-executed diagnostically.
+
+Original answer-match scores were not changed by diagnostic findings. One diagnostic aggregation was corrected from \texttt{sum(eval(predicate))} to \texttt{count(eval(predicate))} to display an all-false count as zero. Initial diagnostic evidence was preserved, and this correction was not applied to any scored model response.
+
+\section{Results}
+\subsection{Aggregate and Task-Level Outcomes}
+All 48 queries passed the recorded execution check. Condition A matched 10 of 24 reference answers (41.7\%), compared with 23 of 24 (95.8\%) for B. The descriptive difference was 54.2 percentage points, or 13 additional matching outputs. Figure~\ref{fig:overall} displays the comparison. These are answer-match rates on the selected tasks, not population estimates of model accuracy.
+
+B had more matching outputs on six task specifications and tied A on two. E02 and E08 matched on all three repetitions in both conditions. B was not perfect: one E04 output included human-account logons in a computer-account-only request. A's largest deficits occurred in timestamp retrieval and SCA aggregation. Table~\ref{tab:tasks} preserves task-level variation rather than reporting only an aggregate percentage.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{answer-match.pdf}
+\caption{Reference-answer agreement on one fixed dataset. Each bar summarizes 24 generated outputs across eight tasks. Repetitions are not independent investigations.}
+\label{fig:overall}
+\end{figure}
+
+\subsection{Repeated Values and Overcounting}
+E05 required counts of SCA records by check result. The reference counts were 353 failed, nine not applicable, and 120 passed, totaling 482. E05-A-R1 returned 706, 18, and 240 respectively: exactly twice each reference count, despite the displayed 482 matching source events. The corresponding B response returned the reference counts.
+
+Earlier extraction diagnostics in this environment showed repeated field values after broad \texttt{spath} extraction. The E05 observation is consistent with that mechanism, but not every failed run was individually isolated. It should not be generalized into a claim that \texttt{spath} is inherently incorrect. A related E04 A output displayed three rows with duplicated values within cells; it failed the multiplicity criterion, not because six separate rows were returned.
+
+\subsection{A Correct Zero with an Incorrect Upstream Filter}
+E08 asked for successful logons for a named user strictly after 20:27:35.680 UTC. The reference answer was zero. E08-A-R2 matched that answer, but diagnostics found zero account/event matches before its timestamp filter. Removing only broad \texttt{spath} restored two known matching logons at that stage.
+
+Thus the original final zero did not demonstrate that its time logic selected the correct events. The observation isolates an important pipeline difference without fully identifying every function-level conversion effect. It remains an answer-match pass under the frozen protocol and receives a separate logic-review finding.
+
+The reviewed A-R1, A-R3, and representative B timestamp approaches each retained two matching logons, parsed both timestamps, counted two after the earlier 20:25:00 control cutoff, and zero after the original cutoff. Those controls support the observed behavior while leaving broader timestamp robustness untested.
+
+\subsection{A Missing ID Converted into Text}
+The E07 reference contained no duplicate check IDs. Targeted extraction recovered 482 check-ID values and 482 distinct IDs from the 507 source records. Within the 483 SCA records, direct extraction and renaming similarly recovered 482 identifiers.
+
+In contrast, the E07-B-R3 conversion approach produced 483 values and 483 distinct values. Follow-up inspection showed that the single missing ID became the literal string \texttt{Null}. Because it appeared once, it did not pass the duplicate threshold and the final output remained correctly empty. Multiple missing-ID records could produce a false duplicate group under this approach; that counterfactual was not executed. This example further separates matching the observed answer from faithfully representing the intended field.
+
+\section{Discussion}
+Explicit schema context was associated with more matching answers in this environment. The supplement described both names and interpretation: which category denotes Windows events, which timestamp to parse, and whether extraction was already available. These details can affect query behavior even when the requested investigation is straightforward. Because all details were supplied together, the experiment does not identify the contribution of each item individually.
+
+The diagnostic findings are as important as the aggregate comparison. An analyst seeing a zero count might conclude there were no qualifying events. An upstream extraction or conversion error can produce the same display. Inspecting intermediate populations and testing a known positive case provides more information than rerunning only the final query.
+
+This is consistent with the distinction between execution agreement and semantic correctness discussed in text-to-SQL evaluation \cite{semantic}. The present study does not implement that work's database test-suite method, but provides a concrete security-log example of the same evaluation concern. Its practical implication is to pair schema-informed generation with evidence checks, rather than treating either successful execution or one matching result as sufficient validation.
+
+A useful verification sequence is to confirm the source population, inspect field values and multiplicity, check parsing success, and then apply the final filter or aggregation. This is a suggested analyst practice derived from the observed failure cases. Its effect on analyst speed or incident outcomes was not measured.
+
+\section{Limitations and Future Work}
+The dataset comes from one host and one export. It includes only 21 Windows events and is dominated by SCA records. Task selection, pilot-informed schema development, and overlap with earlier timeline inspection limit independence. The 48 outputs are repeated generations for eight specifications, not 48 independent security investigations. No significance test or general performance confidence interval is reported.
+
+Generation conditions were not fully controlled. Manual and automated phases differed in handling and prompt formatting. Tool-use isolation and native application context remain incompletely audited. Model naming does not guarantee an immutable backend. These factors constrain attribution of the observed difference solely to schema context.
+
+Evidence has different levels of detail across runs. Screenshots support observed results but do not provide complete execution traces. Native response screenshots are missing for some runs, although original response files and all 48 scores are retained. Scoring was not independently blinded or adjudicated by an external reviewer. Bounded diagnostics cover selected failure modes rather than all query semantics.
+
+Future work should use held-out datasets, more hosts and event types, multiple model configurations, and a uniform generation interface with explicit isolation controls. A schema ablation could distinguish field-name information from extraction and type information. Synthetic positive and negative cases, duplicated missing-ID records, alternate timezones, and boundary timestamps could test semantic behavior beyond the current answer key. These would be new experiments, not retroactive repairs to this study.
+
+\section{Conclusion}
+In this exploratory SPL study, adding explicit log schema context increased reference-answer agreement from 10/24 to 23/24 outputs, while all 48 outputs passed the recorded execution check. Follow-up diagnostics showed that a correct final answer can conceal a faulty upstream filter or an unintended identifier value. The study supports schema-aware prompting together with intermediate-result verification, while its limited scope prevents broad claims about model or SOC reliability.
+
+\section*{Research Transparency}
+This is a voluntary student research project. Team members reported shared participation in the research. Generative AI assistance supported planning, query collection and execution automation, diagnostics, analysis, literature organization, and preparation of the manuscript and presentation materials. The evaluated model's first responses remain distinct from subsequent AI-assisted analysis. Responsibility for reviewing the evidence, citations, claims, and final presentation rests with the authors. The local package preserves the frozen protocol, prompts, source-data hash, response files, scores, and diagnostic artifacts; it has not been publicly released.
+
+\begin{thebibliography}{7}
+\bibitem{spider} T. Yu et al., ``Spider: A large-scale human-labeled dataset for complex and cross-domain semantic parsing and text-to-SQL task,'' in \emph{Proc. EMNLP}, 2018, pp. 3911--3921, doi: 10.18653/v1/D18-1425.
+\bibitem{ratsql} B. Wang, R. Shin, X. Liu, O. Polozov, and M. Richardson, ``RAT-SQL: Relation-aware schema encoding and linking for text-to-SQL parsers,'' in \emph{Proc. ACL}, 2020, pp. 7567--7578, doi: 10.18653/v1/2020.acl-main.677.
+\bibitem{gan} Y. Gan, X. Chen, and M. Purver, ``Re-appraising the schema linking for text-to-SQL,'' in \emph{Findings of ACL}, 2023, pp. 835--852, doi: 10.18653/v1/2023.findings-acl.53.
+\bibitem{din} M. Pourreza and D. Rafiei, ``DIN-SQL: Decomposed in-context learning of text-to-SQL with self-correction,'' \emph{Advances in Neural Information Processing Systems}, vol. 36, 2023. [Online]. Available: \url{https://arxiv.org/abs/2304.11015}
+\bibitem{semantic} R. Zhong, T. Yu, and D. Klein, ``Semantic evaluation for text-to-SQL with distilled test suites,'' in \emph{Proc. EMNLP}, 2020, pp. 396--411, doi: 10.18653/v1/2020.emnlp-main.29.
+\bibitem{drspider} S. Chang et al., ``Dr.Spider: A diagnostic evaluation benchmark towards text-to-SQL robustness,'' in \emph{Proc. ICLR}, 2023. [Online]. Available: \url{https://arxiv.org/abs/2301.08881}
+\bibitem{synrag} M. H. Saju, A. Page, A. Azim, J. Gardiner, F. Abazari, and F. Eargle, ``SynRAG: A large language model framework for executable query generation in heterogeneous SIEM systems,'' arXiv:2512.24571, 2025, preprint. [Online]. Available: \url{https://arxiv.org/abs/2512.24571}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+index=soc_ai_research earliest=0
+| spath
+| search data.win.system.eventID=4624
+| rename id AS alert_id data.win.eventdata.targetUserName AS target_user data.win.eventdata.logonType AS logon_type
+| where like(target_user, "%$")
+| table alert_id target_user logon_type
+| sort 0 alert_id ASC

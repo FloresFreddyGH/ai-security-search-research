@@ -1,0 +1,14 @@
+{
+  "run_id": "E08-A-R1",
+  "task": "E08",
+  "condition": "A",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": true,
+  "output_format_pass": true,
+  "notes": "Screenshot shows exactly one result row, successful_logons_after=0, matching the reference. No visible execution error. Zero-result agreement does not independently validate filtering or timestamp handling on positive cases; logic review remains separate. Response pasted by user; thread title assigned, not independently verified. Tool-use isolation unverified."
+}

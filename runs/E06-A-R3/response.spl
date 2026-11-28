@@ -1,0 +1,1 @@
+index=soc_ai_research earliest=0 latest=now | spath | eval check_id=tostring(coalesce('data.sca.check.id', 'sca.check.id')) | where isnotnull(check_id) | stats count AS total_records dc(check_id) AS unique_checks

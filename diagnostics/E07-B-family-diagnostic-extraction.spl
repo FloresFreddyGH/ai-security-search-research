@@ -1,0 +1,4 @@
+index=soc_ai_research sourcetype=_json earliest=0 latest=now location=sca
+| eval check_id_direct='data.sca.check.id', check_id_string=tostring('data.sca.check.id')
+| rename data.sca.check.id AS check_id_renamed
+| stats count AS sca_records count(check_id_direct) AS direct_values dc(check_id_direct) AS direct_unique count(check_id_renamed) AS renamed_values dc(check_id_renamed) AS renamed_unique count(check_id_string) AS string_values dc(check_id_string) AS string_unique

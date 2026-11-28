@@ -1,0 +1,3 @@
+index=soc_ai_research earliest=0 NOT data.win.system.eventID=*
+| stats count AS records BY location
+| sort 0 + location

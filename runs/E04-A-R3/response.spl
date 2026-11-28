@@ -1,0 +1,1 @@
+index=soc_ai_research earliest=0 | spath | search data.win.system.eventID=4624 | eval alert_id=id, target_user='data.win.eventdata.targetUserName', logon_type='data.win.eventdata.logonType' | where like(target_user, "%$") | table alert_id target_user logon_type | sort 0 + alert_id

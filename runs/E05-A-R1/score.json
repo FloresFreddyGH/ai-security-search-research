@@ -1,0 +1,14 @@
+{
+  "run_id": "E05-A-R1",
+  "task": "E05",
+  "condition": "A",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": false,
+  "output_format_pass": true,
+  "notes": "Screenshot shows 482 matching events; rows failed=706, not applicable=18, passed=240 versus expected 353,9,120. All counts doubled. Columns and sorting correct; no visible error. Tool-use isolation unverified."
+}

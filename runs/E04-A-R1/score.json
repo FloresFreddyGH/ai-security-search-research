@@ -1,0 +1,14 @@
+{
+  "run_id": "E04-A-R1",
+  "task": "E04",
+  "condition": "A",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": false,
+  "output_format_pass": true,
+  "notes": "Screenshot shows Statistics (3), with the three expected alert IDs in ascending order and expected columns. Each alert_id, target_user and logon_type cell contains the same value twice, rather than the reference scalar value; answer fails value multiplicity. These are three result rows with multivalue cells, not six separate rows. No visible execution error. Response pasted by user; thread title assigned, not independently verified. Tool-use isolation unverified."
+}

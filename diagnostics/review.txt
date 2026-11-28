@@ -1,0 +1,23 @@
+DIAGNOSTIC REVIEW — 27 NOVEMBER 2026
+
+STATUS
+The planned review of E07/E08 empty and zero results is complete. All original 48 answer-match scores remain unchanged: A 10/24, B 23/24. These observations apply to this dataset and configuration.
+
+FINDINGS IN PLAIN ENGLISH
+1. E08-A-R2 matched zero for the wrong upstream reason. Its broad spath pipeline discarded two known account/event matches before checking time. Removing only spath restored them. Earlier diagnostics showed repeated field values after spath; this comparison does not isolate every conversion function.
+
+2. E07-A-R2 and R3 targeted extraction worked on the observed data: 507 source records, 482 check ID values, 482 distinct IDs. The empty duplicate result was not caused by finding no IDs. No artificial duplicate records were injected.
+
+3. E08-A-R1, E08-A-R3 and the E08-B timestamp approach retained two logons and parsed both timestamps. Both passed the earlier control cutoff (20:25:00 UTC); neither passed the original cutoff (20:27:35.680 UTC). The four diagnostic columns read 2, 2, 2, 0. B-R2 was executed as the representative B pipeline; B-R1/R3 share its relevant constraints and parsing/comparison logic, with minor syntax differences. They were not each rerun diagnostically.
+
+4. E07-B direct extraction and renaming each found 482 values and 482 distinct IDs. String conversion found 483 of each. A follow-up isolated the missing-ID record, alert 1795550025.2202168, whose converted value was the text Null. E07-B-R3 therefore includes a non-check identifier internally. It appears only once, so the final duplicate report still matches the empty reference. Multiple missing-ID records could create a false duplicate group; that scenario was not executed.
+
+DIAGNOSTIC CORRECTION
+The first timestamp diagnostic used sum(eval(predicate)), which left the all-false column blank. Only the diagnostic aggregation was revised to count(eval(predicate)) to display zero explicitly. Initial screenshots and outputs remain in this archive. Original generated queries and scores were not repaired or rescored.
+
+EVIDENCE AND LIMITS
+Five final screenshots, exact diagnostic SPL, job URLs and rendered result snapshots are saved in this directory. Screenshots are also in Desktop/Freddy/LABS/Splunk Research. The earlier user-run E08-A-R2 and E07-A-R2 diagnostics are stored under their run directories. The initial real-time attempt was excluded; accepted checks used historical All time with no sampling.
+This is a bounded logic review, not proof of general query correctness. Native chat screenshot gaps, incomplete tool-use audit, dataset reuse and the manual-to-automated procedure change remain limitations.
+
+RESEARCH TAKEAWAY
+Matching an expected answer and using reliable query logic are different checks. Report the original score comparison alongside the misleading-zero and missing-ID examples. The next phase is analysis and accessible report/poster writing.

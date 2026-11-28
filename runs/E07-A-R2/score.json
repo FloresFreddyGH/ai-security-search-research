@@ -1,0 +1,14 @@
+{
+  "run_id": "E07-A-R2",
+  "task": "E07",
+  "condition": "A",
+  "repeat": 2,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": true,
+  "output_format_pass": true,
+  "notes": "Completed result verified through rendered DOM and screenshot. Exact executed query checked against original first response through visible page URL. Column order verified where visible; requested sorting reviewed. No visible tool marker in generation completion snapshot; full tool isolation unverified. Automated phase; prompts submitted in ledger order, generations overlapped; Splunk executions sequential. Empty/zero agreement alone does not establish correct filtering on positive cases; separate logic review required."
+}

@@ -1,0 +1,5 @@
+index=soc_ai_research earliest=0 "data.win.system.eventID"=4624 "data.win.eventdata.targetUserName"="freddy.flores"
+| eval wazuh_timestamp=replace(replace(timestamp, "Z$", "+0000"), "([+-]\d{2}):(\d{2})$", "\1\2")
+| eval wazuh_time=strptime(wazuh_timestamp, "%Y-%m-%dT%H:%M:%S.%3N%z")
+| where wazuh_time > strptime("2026-11-24T20:27:35.680+0000", "%Y-%m-%dT%H:%M:%S.%3N%z")
+| stats count AS successful_logons_after

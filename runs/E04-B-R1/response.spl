@@ -1,0 +1,5 @@
+index=soc_ai_research sourcetype=_json location=EventChannel data.win.system.eventID=4624 earliest=0 latest=now
+| where match('data.win.eventdata.targetUserName', "$$")
+| eval alert_id=tostring(id), target_user='data.win.eventdata.targetUserName', logon_type='data.win.eventdata.logonType'
+| table alert_id target_user logon_type
+| sort 0 +str(alert_id)

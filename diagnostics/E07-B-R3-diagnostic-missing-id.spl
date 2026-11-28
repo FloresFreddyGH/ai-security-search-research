@@ -1,0 +1,4 @@
+index=soc_ai_research sourcetype=_json earliest=0 latest=now location=sca
+| where isnull('data.sca.check.id')
+| eval converted_check_id=tostring('data.sca.check.id')
+| table id converted_check_id

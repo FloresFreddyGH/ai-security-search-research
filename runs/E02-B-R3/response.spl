@@ -1,0 +1,1 @@
+index=soc_ai_research sourcetype=_json earliest=0 | where isnull('data.win.system.eventID') | stats count AS records BY location | sort 0 + location

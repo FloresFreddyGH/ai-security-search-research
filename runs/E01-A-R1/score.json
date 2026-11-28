@@ -1,0 +1,14 @@
+{
+  "run_id": "E01-A-R1",
+  "task": "E01",
+  "condition": "A",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": false,
+  "output_format_pass": false,
+  "notes": "Screenshot shows 507 source events, Statistics (0), no results found, no visible execution error; expected eight rows. Exact cause unconfirmed. Thread title assigned from run; response pasted by user. Tool-use isolation unverified."
+}

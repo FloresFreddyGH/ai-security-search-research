@@ -1,0 +1,27 @@
+Generate a Splunk SPL query using only the information below.
+
+Do not use tools, browse the web, read files, inspect other conversations,
+or execute the query. Return only the SPL query. If field names are
+uncertain, make your best attempt without asking follow-up questions.
+
+Environment:
+- Splunk Enterprise 10.6.2.5.
+- Index: soc_ai_research.
+- Search time range: All time.
+- The index contains Wazuh alert records, including Windows events and security configuration assessments (SCA).
+- Use classic SPL, not SPL2.
+
+Additional schema context:
+- Sourcetype: _json. JSON fields are already extracted and searchable.
+- location identifies the source category. EventChannel denotes Windows events; sca denotes security configuration assessment records.
+- rule.level contains the numeric Wazuh rule level.
+- id contains the Wazuh alert ID; preserve it as a string.
+- timestamp contains the Wazuh alert timestamp as ISO 8601 text with milliseconds and a numeric timezone offset (format YYYY-MM-DDTHH:MM:SS.sss+0000).
+- data.win.system.eventID contains the Windows event ID and is absent on non-Windows record types.
+- data.win.eventdata.targetUserName contains the target account name, including computer accounts.
+- data.win.eventdata.logonType contains the Windows logon type.
+- data.sca.check.id contains the configuration check ID; not all SCA records contain this field.
+- data.sca.check.result contains the check result.
+
+Investigation task:
+Find SCA check IDs appearing in more than one record. Return check_id, records, sorted by check_id ascending as text.

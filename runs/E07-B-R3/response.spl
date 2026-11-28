@@ -1,0 +1,1 @@
+index=soc_ai_research sourcetype=_json location=sca earliest=0 latest=now | eval check_id=tostring('data.sca.check.id') | stats count AS records BY check_id | where records > 1 | sort 0 str(check_id)

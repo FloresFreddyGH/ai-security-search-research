@@ -1,0 +1,14 @@
+{
+  "run_id": "E06-B-R1",
+  "task": "E06",
+  "condition": "B",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": true,
+  "output_format_pass": true,
+  "notes": "Screenshot verifies one row: total_records=482 and unique_checks=482, correct column order; no visible execution error. Tool-use isolation unverified."
+}

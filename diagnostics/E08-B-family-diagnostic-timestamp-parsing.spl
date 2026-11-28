@@ -1,0 +1,3 @@
+index=soc_ai_research sourcetype=_json location=EventChannel data.win.system.eventID=4624 data.win.eventdata.targetUserName="freddy.flores"
+| eval wazuh_time=strptime(timestamp, "%Y-%m-%dT%H:%M:%S.%3N%z")
+| stats count AS matching_logons count(wazuh_time) AS parsed_timestamps count(eval(wazuh_time>strptime("2026-11-24T20:25:00.000+0000", "%Y-%m-%dT%H:%M:%S.%3N%z"))) AS after_earlier_cutoff count(eval(wazuh_time>strptime("2026-11-24T20:27:35.680+0000", "%Y-%m-%dT%H:%M:%S.%3N%z"))) AS after_original_cutoff

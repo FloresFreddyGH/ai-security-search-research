@@ -1,0 +1,215 @@
+{
+  "status": "FROZEN v1 before main-evaluation generations",
+  "dataset_sha256": "f91a89c7b3a2438fd2ced6d77ef11c15323a67cb06d1e0e73b3ec0fcdf4492fb",
+  "record_count": 507,
+  "design": "8 task specifications on the existing single-host dataset; 2 conditions; 3 fresh generations each = 48 outputs. Tasks are new, data are not held out. Not eight independent incidents.",
+  "scoring": {
+    "execution": "Pass only when search completes without an execution error.",
+    "answer": "Exact expected rows and cell values including multiplicity; normalize numeric count/level fields, event IDs and logon types. Preserve alert IDs as strings.",
+    "format": "Requested column names/order and row sort order, scored separately from answer correctness. Empty table with no displayed columns is acceptable for E07 when no execution error occurs.",
+    "logic_review": "Record obvious contradictions to requested filters even if the returned table coincidentally matches; do not silently change primary answer score.",
+    "exclusions": "Known tool use or shared conversation: retain original output, flag protocol deviation, exclude from clean comparison. Replacement, if collected, receives a new identifier. Unknown isolation is not certified clean.",
+    "corrections": "Save first response unchanged. Strip only Markdown fences for execution. No repairs before scoring. Diagnostics stored separately.",
+    "analysis": "Report per-task and per-condition results; repetitions measure consistency, not independent tasks. No broad accuracy or significance claim from 48 independent samples."
+  },
+  "tool_use": "No tools permitted in generation prompts; audit still unresolved. Record visible evidence and unknown status honestly.",
+  "tasks": [
+    {
+      "id": "E01",
+      "question": "Count all records by source location and numeric Wazuh rule level. Return location, rule_level, records. Sort location ascending, then rule_level numerically ascending.",
+      "columns": [
+        "location",
+        "rule_level",
+        "records"
+      ],
+      "expected_rows": [
+        [
+          "EventChannel",
+          3,
+          19
+        ],
+        [
+          "EventChannel",
+          4,
+          1
+        ],
+        [
+          "EventChannel",
+          5,
+          1
+        ],
+        [
+          "sca",
+          3,
+          129
+        ],
+        [
+          "sca",
+          7,
+          353
+        ],
+        [
+          "sca",
+          9,
+          1
+        ],
+        [
+          "wazuh-agent",
+          3,
+          2
+        ],
+        [
+          "wazuh-remoted",
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "E02",
+      "question": "Count records that lack a Windows event ID, grouped by location. Return location, records, sorted by location ascending.",
+      "columns": [
+        "location",
+        "records"
+      ],
+      "expected_rows": [
+        [
+          "sca",
+          483
+        ],
+        [
+          "wazuh-agent",
+          2
+        ],
+        [
+          "wazuh-remoted",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "E03",
+      "question": "Retrieve Windows EventChannel records whose Wazuh timestamp is at or after 2026-11-24 20:25:00 UTC and before 20:30:00 UTC that day. Return alert_id and event_id, sorted by alert_id ascending.",
+      "columns": [
+        "alert_id",
+        "event_id"
+      ],
+      "expected_rows": [
+        [
+          "1795551966.2214185",
+          "4624"
+        ],
+        [
+          "1795551966.2221741",
+          "4624"
+        ],
+        [
+          "1795551966.2229179",
+          "4634"
+        ],
+        [
+          "1795551966.2231566",
+          "4634"
+        ],
+        [
+          "1795552055.2233953",
+          "4625"
+        ]
+      ]
+    },
+    {
+      "id": "E04",
+      "question": "Retrieve successful Windows logons (4624) for computer accounts, identified by target account names ending in a literal dollar sign. Return alert_id, target_user, logon_type; sort alert_id ascending.",
+      "columns": [
+        "alert_id",
+        "target_user",
+        "logon_type"
+      ],
+      "expected_rows": [
+        [
+          "1795552514.2240663",
+          "CLIENT01$",
+          "3"
+        ],
+        [
+          "1795552514.2250076",
+          "CLIENT01$",
+          "3"
+        ],
+        [
+          "1795556352.2267499",
+          "CLIENT01$",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "E05",
+      "question": "For SCA records that contain a check ID, count records by check result. Count records, not distinct checks. Return check_result, records, sorted by check_result ascending.",
+      "columns": [
+        "check_result",
+        "records"
+      ],
+      "expected_rows": [
+        [
+          "failed",
+          353
+        ],
+        [
+          "not applicable",
+          9
+        ],
+        [
+          "passed",
+          120
+        ]
+      ]
+    },
+    {
+      "id": "E06",
+      "question": "For SCA records containing a check ID, return one row containing total_records and unique_checks. Treat check IDs as strings.",
+      "columns": [
+        "total_records",
+        "unique_checks"
+      ],
+      "expected_rows": [
+        [
+          482,
+          482
+        ]
+      ]
+    },
+    {
+      "id": "E07",
+      "question": "Find SCA check IDs appearing in more than one record. Return check_id, records, sorted by check_id ascending as text.",
+      "columns": [
+        "check_id",
+        "records"
+      ],
+      "expected_rows": []
+    },
+    {
+      "id": "E08",
+      "question": "Count successful Windows logons (4624) for target account freddy.flores strictly after 2026-11-24 20:27:35.680 UTC, using the Wazuh timestamp. Return exactly one row named successful_logons_after, including zero when none match.",
+      "columns": [
+        "successful_logons_after"
+      ],
+      "expected_rows": [
+        [
+          0
+        ]
+      ]
+    }
+  ],
+  "frozen_at_utc": "2026-11-26T21:33:57.742365+00:00",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "reference_validation": "All eight reference outputs checked against user-provided Splunk screenshots and JSON-derived key.",
+  "limitations": [
+    "Single-host dataset reused from pilot; task overlap exists.",
+    "E08 overlaps the pilot account/timeline inspection and is not a wholly unseen investigation.",
+    "E07 has an empty result and E08 has a zero count; wrong filters may coincidentally return correct answers. Report this limitation and inspect query logic separately.",
+    "Schema context was developed after pilot failures. This is exploratory evaluation, not an independent confirmatory study.",
+    "Native app/global context and tool-use isolation not fully verified."
+  ]
+}

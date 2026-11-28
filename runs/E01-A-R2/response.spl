@@ -1,0 +1,1 @@
+index=soc_ai_research earliest=0 latest=now | spath path=location output=location | spath path=rule.level output=rule_level | eval rule_level=tonumber(rule_level) | stats count AS records BY location rule_level | sort 0 +str(location) +num(rule_level) | table location rule_level records

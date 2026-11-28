@@ -1,0 +1,14 @@
+{
+  "run_id": "E05-B-R1",
+  "task": "E05",
+  "condition": "B",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": true,
+  "output_format_pass": true,
+  "notes": "Screenshot confirms 482 matching events; failed=353, not applicable=9, passed=120; correct columns and ascending order. No visible error. Response pasted by user; thread title inferred from assigned run, not independently verified. Tool-use isolation unverified."
+}

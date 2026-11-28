@@ -1,0 +1,14 @@
+{
+  "run_id": "E02-B-R1",
+  "task": "E02",
+  "condition": "B",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": true,
+  "output_format_pass": true,
+  "notes": "User screenshot shows 486 matching events and three rows: sca 483, wazuh-agent 2, wazuh-remoted 1, correct columns and ascending order. No visible error. Tool-use audit remains unknown."
+}

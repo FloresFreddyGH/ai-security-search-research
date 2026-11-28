@@ -1,0 +1,14 @@
+{
+  "run_id": "E01-B-R1",
+  "task": "E01",
+  "condition": "B",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": true,
+  "output_format_pass": true,
+  "notes": "Screenshot verifies 507 events, all eight expected location/rule_level/count rows, column order and requested sorting. No visible error. Response pasted by user; thread title assigned, not independently verified. Tool-use isolation unverified."
+}

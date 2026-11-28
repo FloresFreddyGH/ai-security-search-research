@@ -1,0 +1,14 @@
+{
+  "run_id": "E04-A-R2",
+  "task": "E04",
+  "condition": "A",
+  "repeat": 2,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": true,
+  "output_format_pass": true,
+  "notes": "Completed Splunk UI verifies three expected scalar rows: alert IDs 1795552514.2240663, 1795552514.2250076, 1795556352.2267499, each CLIENT01$ and type 3; expected columns and sorting. Original response unchanged. Automated generation/execution; no visible tool marker in wait_threads snapshot, not a complete tool audit."
+}

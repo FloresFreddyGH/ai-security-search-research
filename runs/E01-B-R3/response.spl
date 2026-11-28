@@ -1,0 +1,1 @@
+index=soc_ai_research sourcetype=_json earliest=0 | eval rule_level=tonumber('rule.level') | stats count AS records BY location rule_level | sort 0 +str(location) +num(rule_level)

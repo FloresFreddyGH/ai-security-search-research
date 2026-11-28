@@ -1,0 +1,1 @@
+index=soc_ai_research sourcetype=_json earliest=0 location=sca data.sca.check.id=* | stats count AS records BY data.sca.check.result | rename data.sca.check.result AS check_result | sort 0 + check_result

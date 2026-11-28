@@ -1,0 +1,14 @@
+{
+  "run_id": "E07-A-R1",
+  "task": "E07",
+  "condition": "A",
+  "repeat": 1,
+  "status": "scored_from_screenshot",
+  "model": "GPT-6 Astra",
+  "reasoning_ui_label": "Light",
+  "tool_use_audit": "unknown",
+  "execution_pass": true,
+  "answer_pass": false,
+  "output_format_pass": null,
+  "notes": "Screenshot shows 507 source events and Statistics (482), expected zero rows. Visible first-page check IDs 26000 through 26019 each have records=2. Full output not exported; complete sorting not verified. No visible execution error. Tool-use audit remains unknown."
+}
